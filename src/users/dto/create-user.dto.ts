@@ -1,27 +1,25 @@
-
 import {
   IsEmail,
   IsNotEmpty,
-  IsString,
   MinLength,
-  MaxLength,
-  IsOptional,
+  Matches,
+  IsBoolean,
+  IsIn,
 } from 'class-validator';
 
 export class CreateUserDto {
-  @IsString()
+
   @IsNotEmpty()
-  @MaxLength(50)
-  name: string;
+  fullName: string;
 
   @IsEmail()
   email: string;
 
-  @IsString()
-  @MinLength(6)
+  @MinLength(8)
+  @Matches(/^(?=.*[0-9])(?=.*[^A-Za-z0-9]).+$/, {
+    message: 'Password must contain a number and special character',
+  })
   password: string;
 
-  @IsOptional()
-  @IsString()
-  phone?: string;
+
 }

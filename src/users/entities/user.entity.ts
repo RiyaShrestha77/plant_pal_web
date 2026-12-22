@@ -1,9 +1,19 @@
-export class User {
-  id: number;
-  name: string;
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Document } from 'mongoose';
+
+@Schema({ timestamps: true })
+export class User extends Document {
+
+  @Prop({ required: true })
+  fullName: string;
+
+  @Prop({ required: true, unique: true })
   email: string;
+
+  @Prop({ required: true })
   password: string;
-  phone?: string;
-  createdAt: Date;
-  updatedAt: Date;
+
+  
 }
+
+export const UserSchema = SchemaFactory.createForClass(User);
